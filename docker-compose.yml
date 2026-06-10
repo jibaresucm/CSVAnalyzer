@@ -1,0 +1,51 @@
+services:
+
+  postgres:
+    image: postgres:18-alpine
+    container_name: postgres_csv
+    networks:
+      - csv-analyzer-network
+    expose:
+      - "5432"
+    enviroment:
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_USER=root
+      - POSTGRES_DB=csv_db
+    volumes:
+      - ./psql/initdb:/docker-entrypoint-initdb.d
+
+  redis:
+    image: redis:8-alpine
+    container_name: redis_csv
+    networks:
+      - csv-analyzer-network
+    expose:
+      - "6379"
+
+  frontend:
+    build: #Lo q sea
+    container_name: csv_frontend
+    networks:
+      - csv-analyzer-network
+    ports:
+      - "8080:8080"
+
+  api:
+    build: #Lo q sea
+    container_name: csv_api
+    networks:
+      - csv-analyzer-network
+    ports:
+      - "5000:5000"
+
+  worker:
+    build: #Lo q sea
+    container_name: csv_worker
+    networks:
+      - csv-analyzer-network
+    
+
+volumes:
+
+networks:
+  csv-analyzer-network:
